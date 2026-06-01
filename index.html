@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRIME – Community Restoration Initiative: Missions & Evangelism</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --accent: #d69e2e;
+            --dark: #2d3748;
+            --light: #f7fafc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--light); color: var(--dark); line-height: 1.6; }
+        header { background-color: var(--primary); color: white; padding: 4rem 2rem; text-align: center; position: relative; }
+        
+        /* Logo Styling */
+        .logo-container { margin-bottom: 1rem; }
+        .logo-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); background: #ffffff33; display: block; margin: 0 auto 1rem auto; }
+        .upload-btn { background: rgba(255,255,255,0.2); color: white; border: 1px dashed white; padding: 0.3rem 0.8rem; font-size: 0.8rem; border-radius: 4px; cursor: pointer; display: inline-block; margin-bottom: 1rem; }
+        .upload-btn:hover { background: rgba(255,255,255,0.4); }
+        #logo-input { display: none; }
+
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
+        header p { font-size: 1.2rem; color: #e2e8f0; max-width: 800px; margin: 0 auto; }
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid var(--accent); }
+        .card h2 { color: var(--primary); margin-bottom: 1rem; }
+        .logo-elements { background: white; padding: 2.5rem; border-radius: 8px; margin-top: 3rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .logo-elements h2 { color: var(--primary); margin-bottom: 1.5rem; text-align: center; }
+        .elements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .element-item { background: var(--light); padding: 1rem; border-radius: 6px; border-left: 4px solid var(--primary); }
+        .element-item strong { color: var(--primary); display: block; margin-bottom: 0.25rem; }
+        footer { background: var(--primary); color: white; text-align: center; padding: 1.5rem; margin-top: 4rem; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Logo Area -->
+        <div class="logo-container">
+            <img id="ministry-logo" src="https://placeholder.com" class="logo-img" alt="CRIME Ministry Logo">
+            <label for="logo-input" class="upload-btn">Change Logo Picture</label>
+            <input type="file" id="logo-input" accept="image/*" onchange="previewLogo(event)">
+        </div>
+        
+        <h1>CRIME</h1>
+        <p>Community Restoration Initiative: Missions & Evangelism</p>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            <div class="card">
+                <h2>Our Vision</h2>
+                <p>Restoring communities through the Gospel of Jesus Christ.</p>
+            </div>
+            <div class="card">
+                <h2>Our Mission</h2>
+                <p>Reaching people, transforming lives, and rebuilding communities through evangelism, discipleship, and Christian service.</p>
+            </div>
+        </div>
+
+        <div class="logo-elements">
+            <h2>Our Identity & Logo Symbolism</h2>
+            <div class="elements-grid">
+                <div class="element-item"><strong>✝ The Cross</strong> Jesus Christ is the center of everything we do.</div>
+                <div class="element-item"><strong>🤝 People Holding Hands</strong> Unity, family, discipleship, and community transformation.</div>
+                <div class="element-item"><strong>🛣 The Path to the Cross</strong> Guiding people from brokenness to salvation and restoration.</div>
+                <div class="element-item"><strong>🌐 The Globe</strong> Commitment to missions and evangelism locally and globally.</div>
+                <div class="element-item"><strong>🕊 The Dove</strong> The Holy Spirit's guidance, peace, and empowerment.</div>
+                <div class="element-item"><strong>🌿 The Laurel Branches</strong> Victory, growth, and restored lives through Christ.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 CRIME Ministries. Dedicated to bringing people back to God.</p>
+    </footer>
+
+    <!-- JavaScript to instantly change the logo image when a file is picked -->
+    <script>
+        function previewLogo(event) {
+            var reader = new FileReader();
+            reader.onload = function() {
+                var output = document.getElementById('ministry-logo');
+                output.src = reader.result;
+                
+                // Save image to browser memory so it stays when refreshed
+                localStorage.setItem('crime_logo', reader.result);
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        // Load the saved logo automatically when the page loads
+        window.onload = function() {
+            var savedLogo = localStorage.getItem('crime_logo');
+            if(savedLogo) {
+                document.getElementById('ministry-logo').src = savedLogo;
+            }
+        }
+    </script>
+
+</body>
+</html>
